@@ -1,0 +1,4 @@
+{
+  "$comment": "Gaps `pnpm api:check` accepts for now, each with who fixes it. Keep the list short: a patch in patches.mjs is better than an entry here.",
+  "gaps": []
+}

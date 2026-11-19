@@ -1,0 +1,132 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Starter API",
+    "version": "0.1.0",
+    "description": "A stand-in for the backend's document. Replace it with `pnpm api:pull` once the backend serves one."
+  },
+  "servers": [{ "url": "/api" }],
+  "tags": [{ "name": "items" }, { "name": "reference-data" }],
+  "paths": {
+    "/items": {
+      "get": {
+        "operationId": "listItems",
+        "tags": ["items"],
+        "summary": "A page of items, searched, filtered and sorted",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 100 }
+          },
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "sortField",
+            "in": "query",
+            "schema": { "type": "string", "enum": ["name", "code", "createdAt"] }
+          },
+          {
+            "name": "sortDirection",
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/SortDirection" }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/ItemStatus" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The page",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ItemsPage" } }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/reference-data": {
+      "get": {
+        "operationId": "getReferenceData",
+        "tags": ["reference-data"],
+        "summary": "The lists forms choose from",
+        "responses": {
+          "200": {
+            "description": "The lists",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ReferenceData" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "Error": {
+        "description": "An error with a message",
+        "content": {
+          "application/json": { "schema": { "$ref": "#/components/schemas/ErrorBody" } }
+        }
+      }
+    },
+    "schemas": {
+      "SortDirection": { "type": "string", "enum": ["asc", "desc"] },
+      "ItemStatus": { "type": "string", "enum": ["active", "inactive", "archived"] },
+      "Item": {
+        "type": "object",
+        "required": ["id", "name", "code", "status", "createdAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "code": { "type": "string" },
+          "phone": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "status": { "$ref": "#/components/schemas/ItemStatus" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "ItemsPage": {
+        "type": "object",
+        "required": ["items", "total", "page", "pageSize"],
+        "properties": {
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/Item" } },
+          "total": { "type": "integer" },
+          "page": { "type": "integer" },
+          "pageSize": { "type": "integer" }
+        }
+      },
+      "ReferenceItem": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": { "id": { "type": "string" }, "name": { "type": "string" } }
+      },
+      "ReferenceData": {
+        "type": "object",
+        "required": ["categories", "regions"],
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ReferenceItem" }
+          },
+          "regions": { "type": "array", "items": { "$ref": "#/components/schemas/ReferenceItem" } }
+        }
+      },
+      "ErrorBody": {
+        "type": "object",
+        "required": ["message"],
+        "properties": {
+          "message": { "type": "string" },
+          "errors": {
+            "type": "object",
+            "additionalProperties": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

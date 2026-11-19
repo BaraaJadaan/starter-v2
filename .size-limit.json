@@ -1,0 +1,13 @@
+[
+  {
+    "name": "portal initial JavaScript",
+    "path": "apps/portal/dist/assets/index-*.js",
+    "gzip": true,
+    "limit": "150 kB"
+  },
+  {
+    "name": "admin initial JavaScript (report only)",
+    "path": "apps/admin/dist/assets/index-*.js",
+    "gzip": true
+  }
+]

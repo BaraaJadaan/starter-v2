@@ -1,0 +1,47 @@
+{
+  "name": "starter-template",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.5.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:admin": "pnpm --filter @app/admin dev",
+    "dev:portal": "pnpm --filter @app/portal dev",
+    "dev:desktop": "pnpm --filter @app/admin-desktop dev",
+    "typecheck": "turbo run typecheck",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "turbo run test && pnpm test:boundaries",
+    "test:boundaries": "node scripts/boundary-selftest.mjs",
+    "test:e2e": "pnpm --filter @app/e2e run test:e2e",
+    "api:pull": "node scripts/api-pull.mjs",
+    "api:check": "node scripts/api-check.mjs",
+    "api:generate": "orval --config orval.config.mjs && prettier --write --log-level warn packages/api-client/src/generated",
+    "api:verify": "pnpm api:check && pnpm api:generate && git diff --exit-code -- packages/api-client/src/generated",
+    "verify": "pnpm api:verify && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm size && pnpm test:e2e",
+    "build": "turbo run build",
+    "size": "size-limit",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@app/config": "workspace:*",
+    "@size-limit/file": "^14.2.0",
+    "@types/node": "^24.0.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-boundaries": "^7.2.0",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "orval": "^8.48.0",
+    "oxlint": "^1.94.0",
+    "oxlint-tsgolint": "^7.0.2007",
+    "prettier": "^3.9.10",
+    "size-limit": "^14.2.0",
+    "turbo": "^2.11.12",
+    "typescript": "^7.0.2"
+  }
+}

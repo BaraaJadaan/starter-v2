@@ -1,0 +1,30 @@
+{
+  "name": "@app/mocks",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./node": "./src/node.ts",
+    "./seed": "./src/seed/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@app/api-client": "workspace:*",
+    "@app/shared": "workspace:*",
+    "msw": "^3.0.3"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.1"
+  },
+  "msw": {
+    "workerDirectory": [
+      "..\\apps\\admin\\public",
+      "..\\apps\\portal\\public"
+    ]
+  }
+}
