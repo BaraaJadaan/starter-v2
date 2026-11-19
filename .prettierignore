@@ -1,0 +1,2 @@
+# pnpm writes its own lockfile format; formatting it would only churn on every install.
+pnpm-lock.yaml

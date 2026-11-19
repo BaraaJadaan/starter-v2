@@ -24,6 +24,8 @@ export default defineConfig({
       headless: true,
       instances: [{ browser: 'chromium' }],
     },
+    // Each app's suite has its own port, since Turbo runs them side by side.
+    api: { port: 23315 },
     setupFiles: ['./src/test/setup.ts'],
   },
 });

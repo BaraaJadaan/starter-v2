@@ -12,7 +12,7 @@ jsdom. The apps ship in Chromium (browsers, and WebView2 in the desktop shell).
 
 ## Decision
 
-- The admin app's tests run in Vitest browser mode: headless Chromium through `@vitest/browser-playwright`,
+- Both apps' route tests run in Vitest browser mode: headless Chromium through `@vitest/browser-playwright`,
   the same Playwright version and browser download as `e2e/`.
 - MSW answers through its service worker (`startTestWorker` in `@app/mocks/browser`): an `/api/` request
   no handler answers fails the test; the page's modules and assets pass.

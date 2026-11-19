@@ -57,7 +57,7 @@ If a task seems to need a new pattern or library, stop and ask.
 - Write behavior tests ("a user without permission cannot open this route"), not tests of component internals.
 - Every new feature ships with route-level tests for: happy path, empty state, error state, permission-denied.
 - Playwright tests are only for critical flows: the handful of flows where a silent break is unacceptable. Keep the list short.
-- Route tests go through the shared `renderRoute` helper (`apps/admin/src/test/render-route.tsx`); features never mount providers themselves. They run in headless Chromium (Vitest browser mode) and assert with `expect.element`, which retries until the page settles.
+- Route tests go through each app's shared `renderRoute` helper (`apps/<app>/src/test/render-route.tsx`); features never mount providers themselves. They run in headless Chromium (Vitest browser mode) and assert with `expect.element`, which retries until the page settles.
 
 ## B5. Definition of done for any task
 

@@ -1,3 +1,4 @@
+import type { RouterHistory } from '@tanstack/react-router';
 import {
   createRootRoute,
   createRoute,
@@ -19,7 +20,13 @@ const homeRoute = createRoute({
   component: lazyRouteComponent(() => import('@/pages/home-page'), 'Component'),
 });
 
-export const router = createRouter({ routeTree: rootRoute.addChildren([homeRoute]) });
+export const routeTree = rootRoute.addChildren([homeRoute]);
+
+export function createAppRouter(history?: RouterHistory) {
+  return createRouter({ routeTree, history, defaultPreload: 'intent' });
+}
+
+export const router = createAppRouter();
 
 declare module '@tanstack/react-router' {
   interface Register {
