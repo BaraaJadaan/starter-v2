@@ -10,6 +10,7 @@ end.
 ![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 ## What you get
 
@@ -251,3 +252,7 @@ security defaults and next steps are in `apps/admin-desktop/README.md`
 The pipeline runs locally: a Husky pre-push hook executes `pnpm verify`, which
 chains every check CI would run. When you add a CI service, point it at the
 same `pnpm verify` so the two never drift.
+
+## License
+
+[MIT](./LICENSE)
